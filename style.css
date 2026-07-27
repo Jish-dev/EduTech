@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css');
+
+:root {
+    --bg-dark: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.admin-layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 260px;
+    background: var(--glass-bg);
+    border-right: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s;
+}
+
+.sidebar .nav-link {
+    color: var(--text-main);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    padding: 10px 15px;
+    transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent);
+}
+
+.sidebar .nav-link i { margin-right: 10px; }
+
+.main-content { flex: 1; display: flex; flex-direction: column; }
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    color: var(--text-main);
+}
+
+.form-control, .form-select {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-color: var(--accent);
+    color: var(--text-main);
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+}
+
+.table { color: var(--text-main); margin-bottom: 0; }
+.table thead th {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.table td { border-bottom: 1px solid var(--glass-border); vertical-align: middle; }
+.table-hover tbody tr:hover td { background-color: rgba(255, 255, 255, 0.05); color: #fff; }
+
+/* New UI Elements */
+.avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    font-weight: bold; color: white;
+}
+.progress-thin { height: 6px; background-color: rgba(255,255,255,0.1); }
+.stat-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .sidebar { position: fixed; left: -260px; z-index: 1000; height: 100vh; }
+    .sidebar.show { left: 0; }
+}
+
+
+/* ---------------------------------
+   Colors & Backgrounds
+--------------------------------- */
+.dark-page-background { 
+    background-color: #0b0f19; /* Very dark blue/black */
+}
+
+.left-gradient-bg {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+    overflow: hidden;
+}
+
+.right-dark-panel {
+    background-color: #111827;
+}
+
+.border-dark-subtle {
+    border: 1px solid #1f2937 !important;
+}
+
+/* ---------------------------------
+   Text Colors
+--------------------------------- */
+.text-white { color: #ffffff !important; }
+.text-light-gray { color: #94a3b8 !important; }
+.text-muted-gray { color: #64748b !important; }
+.neon-blue-text { color: #3b82f6 !important; }
+.neon-green-text { color: #10b981 !important; }
+
+/* Custom Font Sizes */
+.fs-7 { font-size: 0.875rem; }
+.fs-8 { font-size: 0.75rem; }
+
+/* ---------------------------------
+   Left Panel Special Effects
+--------------------------------- */
+.redesign-main-box {
+    max-width: 1000px;
+    min-height: 600px;
+}
+
+.brand-icon-glass {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.z-index-2 {
+    z-index: 2;
+    position: relative;
+}
+
+/* Glowing blurred circles for modern background effect */
+.blur-circle-top {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: #4f46e5;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.blur-circle-bottom {
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 250px;
+    height: 250px;
+    background: #3b82f6;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    z-index: 1;
+}
+
+
+.dark-custom-input {
+    background-color: #1f2937 !important;
+    border: 1px solid #374151 !important;
+    color: #ffffff !important;
+    padding-left: 45px !important;
+    height: 50px;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.dark-custom-input::placeholder {
+    color: #6b7280;
+}
+
+.dark-custom-input:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+}
+
+.dark-input-icon {
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    z-index: 5;
+}
+
+.dark-password-toggle {
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    z-index: 5;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.dark-password-toggle:hover {
+    color: #ffffff;
+}
+
+/* Custom Checkbox */
+.dark-checkbox {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+.dark-checkbox:checked {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+/* Login Button */
+.neon-login-button {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    height: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.neon-login-button:hover {
+    background-color: #2563eb;
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    color: #ffffff;
+}
+
+.neon-login-button:active {
+    transform: scale(0.98);
+}
+
+/* Social Buttons */
+.dark-social-button {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    color: #e5e7eb;
+    height: 48px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.dark-social-button:hover {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #ffffff;
+}
+
+/* Hover Utilities */
+.hover-glow:hover {
+    color: #60a5fa !important;
+    text-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+}
